@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andina Link & Smart Cities Expo 2026</title>
+    <!-- Chosen Palette: AndinaLink Oficial (#02123C, #FF6E00, #00A7D8) -->
+    <!-- Application Structure Plan: Se utiliza una estructura narrativa de una sola página, de arriba hacia abajo, para guiar a los socios potenciales desde el conocimiento inicial hasta la conversión. Comienza con una sección de héroe que establece la propuesta de valor, se desplaza hacia la prueba social con datos, detalla los beneficios, visualiza el perfil de la audiencia, presenta opciones de participación claras y termina con una llamada a la acción. Este flujo es más atractivo que un correo electrónico estático y está diseñado para construir el interés de forma progresiva, llevando lógicamente al usuario a realizar una consulta. -->
+    <!-- Visualization & Content Choices:
+        - Estadísticas Clave (5k participantes, 200 expositores): Información del Reporte -> Objetivo: Informar/Impresionar -> Visualización: Contadores numéricos dinámicos -> Interacción: Animación al hacer scroll -> Justificación: Más atractivo que un texto estático, resalta la escala del evento -> Método: JS nativo (IntersectionObserver).
+        - Perfil de la Audiencia (CEOs, CTOs, etc.): Información del Reporte -> Objetivo: Comparar/Organizar -> Visualización: Gráfico de dona -> Interacción: Pasar el cursor para ver la información -> Justificación: Representa visualmente la composición de la audiencia, más impactante que una lista -> Librería: Chart.js.
+        - Opciones de Participación (Expositor, Patrocinador, Visitante): Información del Reporte -> Objetivo: Comparar/Guiar -> Visualización: Pestañas interactivas -> Interacción: Clic para cambiar el contenido -> Justificación: Organiza las opciones de forma limpia, previene la sobrecarga de información y enfoca al usuario en una opción a la vez -> Método: JS nativo.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f0f0;
+            color: #333;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 640px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .tab-active {
+            background-color: #00A7D8;
+            color: #ffffff;
+            border-color: #00A7D8;
+        }
+        .tab-inactive {
+            background-color: #f0f0f0;
+            color: #555;
+            border-color: #e0e0e0;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-[#02123C] text-white">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-xl md:text-2xl font-bold">Andina Link 2026</h1>
+            <a href="https://andinalink.com/" class="bg-[#FF6E00] text-white font-bold py-2 px-4 rounded-lg hover:bg-orange-600 transition-colors">Participa Ahora</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="bg-[#02123C] text-white text-center py-20 md:py-32">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4">Tu Puerta de Entrada al Mercado LATAM de Ciudades Inteligentes y Telecomunicaciones</h2>
+                <p class="text-lg md:text-xl text-[#00A7D8] mb-8 max-w-3xl mx-auto">9–12 de marzo, 2026 | Cartagena, Colombia</p>
+                <a href="#why" class="bg-[#FF6E00] text-white font-bold py-3 px-8 rounded-lg text-lg hover:bg-orange-600 transition-colors">Más Información</a>
+            </div>
+        </section>
+
+        <section id="why" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-6 text-center">
+                <h3 class="text-3xl md:text-4xl font-bold mb-4">¿Por qué Andina Link & Smart Cities Expo?</h3>
+                <p class="max-w-3xl mx-auto text-gray-600 mb-12">Somos el evento líder internacional que conecta a los tomadores de decisiones en telecomunicaciones y ciudades inteligentes en toda América Latina. Únete a una poderosa red de innovadores y líderes.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                    <div class="bg-gray-50 p-8 rounded-xl shadow-sm">
+                        <p class="text-6xl font-extrabold text-[#00A7D8]" data-target="5000">0</p>
+                        <p class="text-xl font-semibold text-gray-700 mt-2">Participantes</p>
+                    </div>
+                    <div class="bg-gray-50 p-8 rounded-xl shadow-sm">
+                        <p class="text-6xl font-extrabold text-[#00A7D8]" data-target="200">0</p>
+                        <p class="text-xl font-semibold text-gray-700 mt-2">Expositores</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="benefits" class="py-16 md:py-24 bg-f0f0f0">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl md:text-4xl font-bold">Desbloquea tu Potencial en LATAM</h3>
+                    <p class="max-w-3xl mx-auto text-gray-600 mt-4">Al unirte a nosotros, tu empresa puede lograr un crecimiento significativo, visibilidad y asociaciones estratégicas en uno de los mercados más dinámicos del mundo.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+                        <h4 class="font-bold text-lg mb-2 text-[#00A7D8]">Expande tu Red</h4>
+                        <p class="text-gray-600">Forja nuevas asociaciones y descubre oportunidades de negocio con actores clave de toda la región.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+                        <h4 class="font-bold text-lg mb-2 text-[#00A7D8]">Accede a Tomadores de Decisiones</h4>
+                        <p class="text-gray-600">Obtén acceso directo a ejecutivos de alto nivel que están dando forma al futuro del mercado LATAM.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+                        <h4 class="font-bold text-lg mb-2 text-[#00A7D8]">Muestra tu Marca</h4>
+                        <p class="text-gray-600">Posiciona tu marca como líder en la industria y demuestra tus soluciones a una audiencia específica.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+                        <h4 class="font-bold text-lg mb-2 text-[#00A7D8]">Obtén Conocimiento del Mercado</h4>
+                        <p class="text-gray-600">Mantente a la vanguardia con información exclusiva sobre tecnologías emergentes y tendencias del mercado.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="audience" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl md:text-4xl font-bold">Conecta con Líderes de la Industria</h3>
+                    <p class="max-w-3xl mx-auto text-gray-600 mt-4">Nuestro evento atrae a una audiencia de alto calibre, proporcionando oportunidades de networking inigualables. El gráfico a continuación muestra un desglose típico de nuestros asistentes por rol.</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="attendeeChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="participate" class="py-16 md:py-24 bg-f0f0f0">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl md:text-4xl font-bold">Encuentra tu Ajuste Perfecto</h3>
+                    <p class="max-w-3xl mx-auto text-gray-600 mt-4">Ofrecemos varias formas de participar, cada una diseñada para ayudarte a alcanzar tus objetivos de negocio. Selecciona una opción a continuación para saber más.</p>
+                </div>
+                <div class="max-w-4xl mx-auto">
+                    <div class="flex justify-center border-b mb-8">
+                        <button data-tab="exhibitor" class="tab-button tab-active text-lg font-semibold py-3 px-6 -mb-px border-b-2 transition-colors">Expositor</button>
+                        <button data-tab="sponsor" class="tab-button tab-inactive text-lg font-semibold py-3 px-6 -mb-px border-b-2 transition-colors">Patrocinador</button>
+                        <button data-tab="visitor" class="tab-button tab-inactive text-lg font-semibold py-3 px-6 -mb-px border-b-2 transition-colors">Visitante</button>
+                    </div>
+                    <div id="tab-content" class="bg-white p-8 rounded-lg shadow-lg">
+                        <div id="exhibitor" class="tab-pane">
+                            <h4 class="text-2xl font-bold text-[#02123C] mb-4">Conviértete en un Expositor</h4>
+                            <p class="text-gray-700 mb-6">Muestra tus productos y servicios directamente a tu público objetivo. Asegura un stand para generar contactos, llevar a cabo reuniones y cerrar tratos en la sala de exposiciones. Este es tu camino más directo hacia la presencia en el mercado.</p>
+                            <a href="https://andinalink.com/" class="bg-[#FF6E00] text-white font-bold py-3 px-6 rounded-lg hover:bg-orange-600 transition-colors">Solicitar Información para Expositor</a>
+                        </div>
+                        <div id="sponsor" class="tab-pane hidden">
+                            <h4 class="text-2xl font-bold text-[#02123C] mb-4">Conviértete en un Patrocinador</h4>
+                            <p class="text-gray-700 mb-6">Maximiza tu visibilidad e impacto de marca con un paquete de patrocinio a medida. Desde el branding en los materiales del evento hasta la organización de sesiones exclusivas, podemos crear un paquete que se alinee con tus objetivos de marketing.</p>
+                            <a href="https://andinalink.com/" class="bg-[#FF6E00] text-white font-bold py-3 px-6 rounded-lg hover:bg-orange-600 transition-colors">Ver Folleto de Patrocinio</a>
+                        </div>
+                        <div id="visitor" class="tab-pane hidden">
+                            <h4 class="text-2xl font-bold text-[#02123C] mb-4">Asiste como Visitante</h4>
+                            <p class="text-gray-700 mb-6">Accede a todas las salas de exposiciones, asiste a sesiones académicas dirigidas por expertos y haz contactos con colegas de todo el mundo. Un pase de visitante es tu boleto de acceso total a las últimas innovaciones y conocimientos de la industria.</p>
+                            <a href="https://andinalink.com/" class="bg-[#FF6E00] text-white font-bold py-3 px-6 rounded-lg hover:bg-orange-600 transition-colors">Comprar Pase de Visitante</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-[#02123C] text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-2xl font-bold mb-4">¿Listo para Unirte a Nosotros en Cartagena?</h3>
+            <p class="text-gray-400 mb-8">Discutamos los objetivos de tu equipo y cómo podemos adaptar una asociación para ayudarte a lograrlos.</p>
+            <a href="https://andinalink.com/" class="bg-[#FF6E00] text-white font-bold py-3 px-8 rounded-lg text-lg hover:bg-orange-600 transition-colors">Contáctanos</a>
+            <p class="text-gray-500 mt-8">&copy; 2025 Andina Link & Smart Cities Expo. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const counterObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const el = entry.target;
+                        const target = parseInt(el.dataset.target, 10);
+                        let current = 0;
+                        const increment = target / 100;
+
+                        const updateCounter = () => {
+                            if (current < target) {
+                                current += increment;
+                                el.innerText = Math.ceil(current).toLocaleString();
+                                requestAnimationFrame(updateCounter);
+                            } else {
+                                el.innerText = target.toLocaleString() + '+';
+                            }
+                        };
+                        updateCounter();
+                        observer.unobserve(el);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            document.querySelectorAll('[data-target]').forEach(el => {
+                counterObserver.observe(el);
+            });
+
+            const chartCtx = document.getElementById('attendeeChart').getContext('2d');
+            const attendeeChart = new Chart(chartCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Nivel C (CEO, CTO, CIO)', 'Reps. de Gobierno', 'Gerencia', 'Técnicos/Ingeniería', 'Ventas y Marketing'],
+                    datasets: [{
+                        label: 'Perfil de Asistente',
+                        data: [35, 20, 25, 15, 5],
+                        backgroundColor: [
+                            '#02123C',
+                            '#00A7D8',
+                            '#FF6E00',
+                            '#6b7280',
+                            '#9ca3af',
+                        ],
+                        borderColor: '#ffffff',
+                        borderWidth: 2,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#333',
+                                font: {
+                                    size: 14
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += context.parsed + '%';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    cutout: '60%'
+                }
+            });
+
+            const tabs = document.querySelectorAll('.tab-button');
+            const tabPanes = document.querySelectorAll('.tab-pane');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(item => {
+                        item.classList.remove('tab-active');
+                        item.classList.add('tab-inactive');
+                    });
+                    tab.classList.add('tab-active');
+                    tab.classList.remove('tab-inactive');
+
+                    const targetPaneId = tab.dataset.tab;
+                    tabPanes.forEach(pane => {
+                        if (pane.id === targetPaneId) {
+                            pane.classList.remove('hidden');
+                        } else {
+                            pane.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
+
